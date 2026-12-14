@@ -63,7 +63,7 @@ const LANGUAGES = {
 
     profile: {
       role: "Engenheiro de Software",
-      bio:  "Sou engenheiro de Software na empresa Softgold e tou a tirar o Mestrado em Engenharia Informática na Universidade de Leiria e Oeste.\n Trabalho sobretudo em desenvolvimento backend, integração de sistemas e bases de dados. Gosto de aprender novas tecnologias e de trabalhar em equipa para resolver problemas.",
+      bio:  "Sou engenheiro de software na empresa SoftGold e estou a tirar o Mestrado em Engenharia Informática na Universidade de Leiria e Oeste. Trabalho sobretudo em desenvolvimento backend, integração de sistemas e bases de dados. Gosto de aprender novas tecnologias e de trabalhar em equipa para resolver problemas.",
     },
 
     projects: {
@@ -194,7 +194,7 @@ const LANGUAGES = {
 
     profile: {
       role: "Software Engineer",
-      bio:  "I'm a Software Engineer intern at SoftGold and a Master's student in Computer Engineering at Universidade de Leiria e Oeste, after completing my bachelor's in Computer Engineering. I work mostly on the backend, systems integration and databases, and I enjoy learning new technologies and solving problems as part of a team.",
+      bio:  "I'm a software engineer at SoftGold and I'm doing a Master's in Computer Engineering at Universidade de Leiria e Oeste. I work mostly on backend development, systems integration and databases. I enjoy learning new technologies and working as part of a team to solve problems.",
     },
 
     projects: {
