@@ -26,15 +26,25 @@ function detectLang() {
 let lang = detectLang();
 const current = () => LANGUAGES[lang];
 
-// Text in projects.js can be a plain string or { en: "...", pt: "..." }.
-// Falls back to the default language, then to any translation available.
-function tr(v) {
-  if (!v || typeof v !== "object") return v || "";
-  return v[lang] ?? v[DEFAULT_LANG] ?? Object.values(v)[0] ?? "";
+// Look up a path like "projects.restgest.description" in one language
+function lookup(code, path) {
+  const v = String(path).split(".").reduce((o, k) => (o && typeof o === "object" ? o[k] : undefined), LANGUAGES[code]);
+  return typeof v === "string" ? v : undefined;
 }
 
-// Interface text from translations.js; a missing key falls back to the default language
-const ui = (key) => current().ui[key] ?? LANGUAGES[DEFAULT_LANG]?.ui[key] ?? key;
+// Text in cv.js / projects.js:
+//  - a path into translations.js  → the text in the current language
+//    (falls back to the default language)
+//  - anything else (e.g. "RestGest") → shown as it is
+//  - { en: "...", pt: "..." } is also accepted
+function tr(v) {
+  if (!v) return "";
+  if (typeof v === "object") return v[lang] ?? v[DEFAULT_LANG] ?? Object.values(v)[0] ?? "";
+  return lookup(lang, v) ?? lookup(DEFAULT_LANG, v) ?? v;
+}
+
+// Interface text: translations.js → ui
+const ui = (key) => lookup(lang, `ui.${key}`) ?? lookup(DEFAULT_LANG, `ui.${key}`) ?? key;
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

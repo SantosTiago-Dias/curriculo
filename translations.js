@@ -1,31 +1,38 @@
 /* =====================================================================
-   LANGUAGES & TRANSLATIONS — the text of the site's interface.
+   LANGUAGES & TRANSLATIONS — ALL the text of the site lives here.
    =====================================================================
 
-   Each language has:
-     label   – what the switch button shows (e.g. "PT")
-     name    – full name, read by screen readers
-     locale  – used to format dates (e.g. "pt-PT")
-     ui      – every piece of interface text
+   cv.js and projects.js don't contain text: they point to a variable in
+   this file by its path, for example:
 
-   🌍 ADD A LANGUAGE (e.g. Spanish):
-     1. Copy the whole `en: { ... }` block, rename it to `es`, and translate
-        the texts. A button appears in the switch automatically.
-     2. In projects.js, add `es: "..."` next to `en`/`pt` wherever you want
-        a Spanish version. Missing texts fall back to DEFAULT_LANG.
+       description: "projects.restgest.description"
+
+   means  LANGUAGES[<current language>].projects.restgest.description
+
+   ✏️ CHANGE A TEXT:   edit it here, in every language.
+   ➕ NEW TEXT:        add the same key to every language below, then use
+                       its path ("group.key") in cv.js or projects.js.
+   🌍 ADD A LANGUAGE:  copy the whole `en: { ... }` block, rename it
+                       (e.g. `es`) and translate it. A button appears in
+                       the language switch automatically.
+
+   If a key is missing in a language, the DEFAULT_LANG text is used.
+   A value in cv.js/projects.js that isn't a path here (like "RestGest"
+   or "Laravel") is shown as it is, in every language.
 
    The order of the languages here is the order of the switch buttons.
    ===================================================================== */
 
-// Used when a visitor's browser language isn't listed below,
-// and for any text that has no translation.
 const DEFAULT_LANG = "en";
 
 const LANGUAGES = {
+  /* ------------------------------------------------------------------ */
   pt: {
     label: "PT",
     name: "Português",
     locale: "pt-PT",
+
+    // Interface: headings, buttons, labels
     ui: {
       projects:   "Projetos",
       experience: "Experiência",
@@ -48,12 +55,100 @@ const LANGUAGES = {
       empty:      "Ainda não há projetos — adiciona-os em projects.js.",
       langSwitch: "Idioma",
     },
+
+    profile: {
+      role: "Programador de Software",
+      bio:  "Concluí recentemente a licenciatura em Engenharia Informática no Politécnico de Leiria. Trabalho sobretudo em backend, integração de sistemas e bases de dados, e gosto de aprender novas tecnologias e de resolver problemas em equipa.",
+    },
+
+    projects: {
+      rust: {
+        description: "A minha primeira aplicação em Rust: uma API CRUD simples com PostgreSQL.",
+      },
+      final: {
+        title:       "Projeto Final",
+        description: "Projeto final da licenciatura em Engenharia Informática: um pipeline ETL diário em Python que recolhe dados públicos, guarda-os em MySQL e disponibiliza-os através de uma API Laravel a um frontend em Vue 3, com cache em Redis, atualizações em tempo real por WebSockets e deployment completo em Docker.",
+      },
+      cloud: {
+        title:       "Projeto de Computação em Nuvem",
+        description: "Projeto da unidade curricular de Computação em Nuvem do mestrado: uma aplicação full-stack com uma API Laravel (jobs em segundo plano, broadcast em tempo real com Reverb) e um frontend em Vue 3, a correr como serviços Docker Compose com MySQL, Redis, armazenamento MinIO compatível com S3 e Nginx Proxy Manager.",
+      },
+      restgest: {
+        description: "Aplicação desktop de gestão de restaurantes em C# (Windows Forms): gere restaurantes, funcionários, clientes, itens e categorias do menu, regista pedidos e trata dos pagamentos, com Entity Framework e SQL Server.",
+      },
+      invoicing: {
+        title:       "Aplicação Web de Faturação",
+        description: "Aplicação web em PHP para emissão de faturas, com estrutura MVC e ActiveRecord: login, empresas, clientes, funcionários, produtos, taxas de IVA e faturas com linhas de fatura.",
+      },
+      schoolPayments: {
+        title:       "Sistema de Pagamentos Escolares",
+        description: "Aplicação de consola em C para gerir escolas, utilizadores (estudantes, docentes e funcionários) e transações de pagamento, com estatísticas como o total faturado por escola, e dados guardados em ficheiros binários.",
+      },
+    },
+
+    experience: {
+      internship:   "Estágio",
+      summerJobs:   "Trabalho de verão",
+      obidosPark:   "Óbidos (Parque Tecnológico)",
+      link: {
+        p1: "Desenvolvimento e implementação de duas ferramentas inovadoras utilizando Spring Boot, TypeScript e Vue 3.",
+        p2: "Criação de endpoints (Completeness e Compare) para análise de similaridade de texto e integridade de objetos.",
+        p3: "Integração de sistemas fullstack com visualização de dados através de gráficos e tabelas dinâmicas.",
+      },
+      codebehind2021: {
+        p1: "Realização de projetos utilizando tecnologias como Laravel, C#, MySQL, WordPress e PrestaShop.",
+        p2: "Aprofundamento de competências técnicas em resposta às exigências atuais do mercado de programação.",
+      },
+      codebehind2020: {
+        p1: "Desenvolvimento de soluções web com foco em Laravel e gestão de bases de dados MySQL.",
+        p2: "Experiência prática com plataformas de e-commerce e CMS (PrestaShop e WordPress).",
+      },
+      summer: {
+        p1: "Apanha da fruta.",
+        p2: "Operador fabril num armazém de fruta.",
+      },
+    },
+
+    education: {
+      ipl: "Instituto Politécnico de Leiria",
+      bachelor: {
+        degree: "Licenciatura em Engenharia Informática",
+        p1: "Consolidação e expansão de conhecimentos avançados em Backend, Frontend e Bases de Dados.",
+        p2: "Projeto final, realizado em conjunto com uma colega: um script em Python que vai buscar dados a uma fonte e aplica o modelo ETL (transformando os dados para uma linguagem corrente), e o backend em Laravel.",
+      },
+      tesp: {
+        degree: "TeSP em Programação de Sistemas de Informação",
+        p1: "Aprendizagem e aplicação de diversas tecnologias de programação, incluindo C, C#, HTML, JS, CSS e Java (Android).",
+        p2: "Aquisição de competências em frameworks de desenvolvimento, especificamente Yii2.",
+      },
+      vocational: {
+        degree: "Curso Profissional de Programação de Sistemas Informáticos",
+      },
+    },
+
+    skills: {
+      areas:        "Áreas",
+      technologies: "Tecnologias",
+      soft:         "Soft skills",
+      languages:    "Idiomas",
+      backend:      "Backend",
+      integration:  "Integração de sistemas",
+      databases:    "Bases de dados",
+      teamwork:     "Trabalho em equipa",
+      learning:     "Iniciativa para aprender e adquirir novos conhecimentos",
+      problems:     "Resolução de problemas",
+      portuguese:   "Português (nativo)",
+      english:      "Inglês",
+      french:       "Francês",
+    },
   },
 
+  /* ------------------------------------------------------------------ */
   en: {
     label: "EN",
     name: "English",
     locale: "en-GB",
+
     ui: {
       projects:   "Projects",
       experience: "Experience",
@@ -75,6 +170,92 @@ const LANGUAGES = {
       untitled:   "Untitled",
       empty:      "No projects yet — add some in projects.js.",
       langSwitch: "Language",
+    },
+
+    profile: {
+      role: "Software Developer",
+      bio:  "I recently graduated in Computer Engineering from the Polytechnic of Leiria. I work mostly on the backend, systems integration and databases, and I enjoy learning new technologies and solving problems as part of a team.",
+    },
+
+    projects: {
+      rust: {
+        description: "My first app in Rust: a simple CRUD API with PostgreSQL.",
+      },
+      final: {
+        title:       "Final Project",
+        description: "Final project for my Computer Engineering degree: a daily Python ETL pipeline that scrapes public data, stores it in MySQL and serves it through a Laravel API to a Vue 3 frontend, with Redis caching, real-time updates over WebSockets and full Docker deployment.",
+      },
+      cloud: {
+        title:       "Cloud Computing Project",
+        description: "Project for the Cloud Computing course in my Master's degree: a full-stack app with a Laravel API (background jobs, real-time broadcasting with Reverb) and a Vue 3 frontend, running as Docker Compose services with MySQL, Redis, S3-compatible MinIO storage and Nginx Proxy Manager.",
+      },
+      restgest: {
+        description: "Restaurant management desktop app in C# (Windows Forms): manages restaurants, staff, clients, menu items and categories, takes orders and handles payments, using Entity Framework and SQL Server.",
+      },
+      invoicing: {
+        title:       "Invoicing Web App",
+        description: "PHP web app for issuing invoices, built with an MVC structure and ActiveRecord: login, companies, clients, employees, products, VAT rates and invoices with line items.",
+      },
+      schoolPayments: {
+        title:       "School Payments System",
+        description: "Console app in C for managing schools, users (students, teachers and staff) and payment transactions, with statistics such as revenue per school, and data saved to binary files.",
+      },
+    },
+
+    experience: {
+      internship:   "Internship",
+      summerJobs:   "Summer jobs",
+      obidosPark:   "Óbidos (Technology Park)",
+      link: {
+        p1: "Developed and delivered two new tools using Spring Boot, TypeScript and Vue 3.",
+        p2: "Built endpoints (Completeness and Compare) for text similarity analysis and object integrity checks.",
+        p3: "Full-stack systems integration with data visualisation through charts and dynamic tables.",
+      },
+      codebehind2021: {
+        p1: "Worked on projects using Laravel, C#, MySQL, WordPress and PrestaShop.",
+        p2: "Deepened technical skills to meet the current demands of the software market.",
+      },
+      codebehind2020: {
+        p1: "Developed web solutions focused on Laravel and MySQL database management.",
+        p2: "Hands-on experience with e-commerce and CMS platforms (PrestaShop and WordPress).",
+      },
+      summer: {
+        p1: "Fruit picking.",
+        p2: "Factory operator in a fruit warehouse.",
+      },
+    },
+
+    education: {
+      ipl: "Polytechnic Institute of Leiria",
+      bachelor: {
+        degree: "Bachelor's in Computer Engineering",
+        p1: "Consolidated and expanded advanced knowledge in backend, frontend and databases.",
+        p2: "Final project, together with a colleague: a Python script that fetches data from a source and applies an ETL process to turn it into readable data, plus the Laravel backend that serves it.",
+      },
+      tesp: {
+        degree: "Higher Technical Professional Course (TeSP) in Information Systems Programming",
+        p1: "Learned and applied several programming technologies, including C, C#, HTML, JS, CSS and Java (Android).",
+        p2: "Gained experience with development frameworks, namely Yii2.",
+      },
+      vocational: {
+        degree: "Vocational Course in Computer Systems Programming",
+      },
+    },
+
+    skills: {
+      areas:        "Areas",
+      technologies: "Technologies",
+      soft:         "Soft skills",
+      languages:    "Languages",
+      backend:      "Backend",
+      integration:  "Systems integration",
+      databases:    "Databases",
+      teamwork:     "Teamwork",
+      learning:     "Eagerness to learn new things",
+      problems:     "Problem solving",
+      portuguese:   "Portuguese (native)",
+      english:      "English",
+      french:       "French",
     },
   },
 };
