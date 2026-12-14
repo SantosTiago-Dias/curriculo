@@ -116,7 +116,7 @@ const SKILLS = [
     items: [
       "Laravel", "PHP", "Vue 3", "TypeScript", "JavaScript", "Spring Boot", "Java",
       "C#", "C", "Python", "MySQL", "Docker", "WordPress", "PrestaShop","VB",
-        "Android"
+        "Kotlin", "Android"
     ],
   },
   {
