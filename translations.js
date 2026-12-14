@@ -62,8 +62,8 @@ const LANGUAGES = {
     },
 
     profile: {
-      role: "Programador de Software",
-      bio:  "Concluí recentemente a licenciatura em Engenharia Informática no Politécnico de Leiria. Trabalho sobretudo em backend, integração de sistemas e bases de dados, e gosto de aprender novas tecnologias e de resolver problemas em equipa.",
+      role: "Engenheiro de Software",
+      bio:  "Sou estagiário de Engenharia de Software na SoftGold e estudante do Mestrado em Engenharia Informática na Universidade de Leiria e Oeste, depois de concluir a licenciatura em Engenharia Informática. Trabalho sobretudo em backend, integração de sistemas e bases de dados, e gosto de aprender novas tecnologias e de resolver problemas em equipa.",
     },
 
     projects: {
@@ -93,6 +93,10 @@ const LANGUAGES = {
 
     experience: {
       internship:   "Estágio",
+      softgold: {
+        role:  "Engenheiro de Software (estágio)",
+        place: "Alcobaça, Leiria · Presencial",
+      },
       summerJobs:   "Trabalho de verão",
       obidosPark:   "Óbidos (Parque Tecnológico)",
       link: {
@@ -116,6 +120,9 @@ const LANGUAGES = {
 
     education: {
       ipl: "Instituto Politécnico de Leiria",
+      master: {
+        degree: "Mestrado em Engenharia Informática",
+      },
       bachelor: {
         degree: "Licenciatura em Engenharia Informática",
         p1: "Consolidação e expansão de conhecimentos avançados em Backend, Frontend e Bases de Dados.",
@@ -183,8 +190,8 @@ const LANGUAGES = {
     },
 
     profile: {
-      role: "Software Developer",
-      bio:  "I recently graduated in Computer Engineering from the Polytechnic of Leiria. I work mostly on the backend, systems integration and databases, and I enjoy learning new technologies and solving problems as part of a team.",
+      role: "Software Engineer",
+      bio:  "I'm a Software Engineer intern at SoftGold and a Master's student in Computer Engineering at Universidade de Leiria e Oeste, after completing my bachelor's in Computer Engineering. I work mostly on the backend, systems integration and databases, and I enjoy learning new technologies and solving problems as part of a team.",
     },
 
     projects: {
@@ -214,6 +221,10 @@ const LANGUAGES = {
 
     experience: {
       internship:   "Internship",
+      softgold: {
+        role:  "Software Engineer (internship)",
+        place: "Alcobaça, Leiria · On-site",
+      },
       summerJobs:   "Summer jobs",
       obidosPark:   "Óbidos (Technology Park)",
       link: {
@@ -237,6 +248,9 @@ const LANGUAGES = {
 
     education: {
       ipl: "Polytechnic Institute of Leiria",
+      master: {
+        degree: "Master of Engineering in Computer Engineering",
+      },
       bachelor: {
         degree: "Bachelor's in Computer Engineering",
         p1: "Consolidated and expanded advanced knowledge in backend, frontend and databases.",

@@ -34,6 +34,13 @@ const PROFILE = {
 
 const EXPERIENCE = [
   {
+    role: "experience.softgold.role",
+    org: "SoftGold",
+    place: "experience.softgold.place",
+    start: "2026-11",
+    end: "",                 // still working here → "Present"
+  },
+  {
     role: "experience.internship",
     org: "Link Consulting",
     place: "Leiria",
@@ -67,6 +74,13 @@ const EXPERIENCE = [
 ];
 
 const EDUCATION = [
+  {
+    degree: "education.master.degree",
+    school: "Universidade de Leiria e Oeste",
+    place: "Leiria",
+    start: "2026-09",
+    end: "",                 // still studying → "Present"
+  },
   {
     degree: "education.bachelor.degree",
     school: "education.ipl",

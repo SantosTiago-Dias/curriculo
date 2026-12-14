@@ -175,13 +175,6 @@ function toggleTheme() {
   updateThemeButton();
 }
 
-// ---------- Hero tiles ----------
-function renderTiles() {
-  $("#tiles").innerHTML = Array.from({ length: 16 }, (_, i) =>
-    `<svg viewBox="0 0 100 100" style="--i:${(i % 4) + Math.floor(i / 4)}"><use href="#azulejo"/></svg>`
-  ).join("");
-}
-
 // ---------- CV sections (data in cv.js) ----------
 const sectionOrder = () =>
   (typeof SECTIONS !== "undefined" ? SECTIONS : ["projects", "experience", "education", "skills"])
@@ -339,7 +332,6 @@ function setLang(l) {
 let loaded = false;
 
 async function init() {
-  renderTiles();
   renderProfile();
   const grid = $("#grid");
 

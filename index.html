@@ -18,28 +18,6 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- One azulejo tile, reused by the hero panel -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="azulejo" viewBox="0 0 100 100">
-      <rect width="100" height="100" fill="var(--tile-bg)" />
-      <g fill="var(--tile-ink)">
-        <path d="M0 0h17a17 17 0 0 1-17 17z M100 0v17a17 17 0 0 1-17-17z M100 100h-17a17 17 0 0 1 17-17z M0 100v-17a17 17 0 0 1 17 17z" />
-        <circle cx="50" cy="50" r="7" />
-      </g>
-      <g fill="var(--tile-soft)">
-        <path d="M50 14c9 10 9 20 0 30c-9-10-9-20 0-30z" />
-        <path d="M86 50c-10 9-20 9-30 0c10-9 20-9 30 0z" />
-        <path d="M50 86c-9-10-9-20 0-30c9 10 9 20 0 30z" />
-        <path d="M14 50c10-9 20-9 30 0c-10 9-20 9-30 0z" />
-      </g>
-      <path d="M50 4L96 50L50 96L4 50Z" fill="none" stroke="var(--tile-ink)" stroke-width="2.5" />
-      <g fill="var(--tile-ink)">
-        <circle cx="50" cy="0" r="5" /><circle cx="100" cy="50" r="5" />
-        <circle cx="50" cy="100" r="5" /><circle cx="0" cy="50" r="5" />
-      </g>
-    </symbol>
-  </svg>
-
   <a class="skip" href="#sections" data-i18n="skip">Skip to content</a>
 
   <header class="topbar">
@@ -66,7 +44,6 @@
         <p class="bio" id="bio"></p>
         <div class="links" id="links"></div>
       </div>
-      <div class="tiles" id="tiles" aria-hidden="true"></div>
     </div>
   </section>
 
