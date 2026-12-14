@@ -39,6 +39,12 @@ const PROJECTS = [
     tags: ["Vue", "Laravel", "Python", "MySQL", "Docker", "Redis"],
   },
   {
+    github: "https://github.com/SantosTiago-Dias/CarGo",
+    title: "CarGo",
+    description: "projects.cargo.description",
+    tags: ["Kotlin", "Android", "Firebase", "AI", "CameraX", "SQLite"],
+  },
+  {
     github: "https://github.com/SantosTiago-Dias/Projeto_CN",
     title: "projects.cloud.title",
     description: "projects.cloud.description",

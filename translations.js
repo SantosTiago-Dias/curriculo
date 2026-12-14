@@ -74,6 +74,9 @@ const LANGUAGES = {
         title:       "Projeto Final",
         description: "Projeto final da licenciatura em Engenharia Informática: um pipeline ETL diário em Python que recolhe dados públicos, guarda-os em MySQL e disponibiliza-os através de uma API Laravel a um frontend em Vue 3, com cache em Redis, atualizações em tempo real por WebSockets e deployment completo em Docker.",
       },
+      cargo: {
+        description: "Aplicação Android que transforma o car spotting num jogo de coleção: tiras uma foto a um carro e um modelo de IA identifica a marca, o modelo, o ano e o motor, e atribui-lhe uma raridade. Os carros vão para a tua garagem, ganhas XP e sobes de nível, e os avistamentos aparecem num mapa para os jogadores próximos. Feita em Kotlin com CameraX, Firebase e OpenStreetMap.",
+      },
       cloud: {
         title:       "Projeto de Computação em Nuvem",
         description: "Projeto da unidade curricular de Computação em Nuvem do mestrado: uma aplicação full-stack com uma API Laravel (jobs em segundo plano, broadcast em tempo real com Reverb) e um frontend em Vue 3, a correr como serviços Docker Compose com MySQL, Redis, armazenamento MinIO compatível com S3 e Nginx Proxy Manager.",
@@ -201,6 +204,9 @@ const LANGUAGES = {
       final: {
         title:       "Final Project",
         description: "Final project for my Computer Engineering degree: a daily Python ETL pipeline that scrapes public data, stores it in MySQL and serves it through a Laravel API to a Vue 3 frontend, with Redis caching, real-time updates over WebSockets and full Docker deployment.",
+      },
+      cargo: {
+        description: "Android app that turns car spotting into a collection game: take a photo of a car and an AI model identifies its make, model, year and engine, and gives it a rarity. Cars go into your garage, you earn XP and level up, and sightings appear on a map for nearby players. Built in Kotlin with CameraX, Firebase and OpenStreetMap.",
       },
       cloud: {
         title:       "Cloud Computing Project",
