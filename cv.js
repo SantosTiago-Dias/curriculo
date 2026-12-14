@@ -27,7 +27,7 @@ const PROFILE = {
   links: {
     github: "https://github.com/SantosTiago-Dias",
     linkedin: "https://www.linkedin.com/in/tiago-santos-198207220/",
-    email: "tiago.m.santos.201323@gmail.com",
+    //email: "tiago.m.santos.201323@gmail.com",
     cv: "Tiago_Santos_Curriculo.pdf",
   },
 };
@@ -38,7 +38,7 @@ const EXPERIENCE = [
     org: "SoftGold",
     place: "experience.softgold.place",
     start: "2026-11",
-    end: "",                 // still working here → "Present"
+    end: "",
   },
   {
     role: "experience.internship",
@@ -106,7 +106,6 @@ const EDUCATION = [
   },
 ];
 
-// Each group is shown as a box of chips. Add or remove groups freely.
 const SKILLS = [
   {
     title: "skills.areas",
@@ -116,7 +115,8 @@ const SKILLS = [
     title: "skills.technologies",
     items: [
       "Laravel", "PHP", "Vue 3", "TypeScript", "JavaScript", "Spring Boot", "Java",
-      "C#", "C", "Python", "MySQL", "Docker", "Yii2", "WordPress", "PrestaShop", "HTML", "CSS",
+      "C#", "C", "Python", "MySQL", "Docker", "WordPress", "PrestaShop","VB",
+        "Android"
     ],
   },
   {

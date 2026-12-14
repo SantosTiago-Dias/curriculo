@@ -200,15 +200,18 @@ function timelineHTML(items, titleKey, orgKey) {
     const org = tr(it[orgKey]);
     const place = tr(it.place);
     const dates = fmtRange(it.start, it.end);
+    const current = it.start && !it.end; // still doing it → highlighted
     const points = (it.points || []).map(tr).filter(Boolean);
     return `
-      <article class="tl-item">
+      <article class="tl-item${current ? " current" : ""}">
         <div class="tl-date">${esc(dates)}</div>
         <div class="tl-body">
-          <h3>${esc(title)}${org ? `<span class="tl-org">${esc(org)}</span>` : ""}</h3>
-          ${place ? `<p class="tl-place">${esc(place)}</p>` : ""}
-          ${points.length ? `<ul>${points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
-          ${it.tags?.length ? `<div class="tags">${it.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+          <div class="tl-content">
+            <h3>${esc(title)}${org ? `<span class="tl-org">${esc(org)}</span>` : ""}</h3>
+            ${place ? `<p class="tl-place">${esc(place)}</p>` : ""}
+            ${points.length ? `<ul>${points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+            ${it.tags?.length ? `<div class="tags">${it.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+          </div>
         </div>
       </article>`;
   }).join("");
