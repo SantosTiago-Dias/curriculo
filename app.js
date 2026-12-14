@@ -111,29 +111,32 @@ const descOf = (p) => tr(p.raw.description) || p.data?.description || "";
 // ---------- Rendering ----------
 function renderProfile() {
   document.documentElement.lang = current().locale || lang;
-  document.title = `${PROFILE.name} — Portfolio`;
+  document.title = `${PROFILE.name} — ${tr(PROFILE.role)}`;
+  $("#brand").textContent = PROFILE.name;
   $("#name").textContent = PROFILE.name;
   $("#role").textContent = tr(PROFILE.role);
   $("#bio").textContent = tr(PROFILE.bio);
   $("#location").textContent = tr(PROFILE.location);
-  $("#footer-name").textContent = PROFILE.name;
+  $("#footer-text").textContent = `© ${new Date().getFullYear()} ${PROFILE.name}`;
   const photo = $("#photo");
   if (PROFILE.photo) { photo.src = PROFILE.photo; photo.alt = PROFILE.name; photo.hidden = false; }
-  $("#year").textContent = new Date().getFullYear();
   // Static text in index.html: <h2 data-i18n="projects">, <button data-i18n-label="close">
   document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = ui(el.dataset.i18n)));
   document.querySelectorAll("[data-i18n-label]").forEach((el) => el.setAttribute("aria-label", ui(el.dataset.i18nLabel)));
 
+  // Links: the CV is the main action, the rest are secondary
   const L = PROFILE.links || {};
   const items = [
+    L.cv && [ui("cv"), L.cv, true],
     L.github && ["GitHub", L.github],
     L.linkedin && ["LinkedIn", L.linkedin],
     L.email && [ui("email"), `mailto:${L.email}`],
-    L.cv && [ui("cv"), L.cv],
   ].filter(Boolean);
   $("#links").innerHTML = items
-    .map(([label, href]) => `<a href="${esc(href)}"${href.startsWith("mailto:") ? "" : ' target="_blank" rel="noopener"'}>${esc(label)}</a>`)
+    .map(([label, href, primary]) => `<a href="${esc(href)}"${primary ? ' class="primary"' : ""}${href.startsWith("mailto:") ? "" : ' target="_blank" rel="noopener"'}>${esc(label)}</a>`)
     .join("");
+
+  updateThemeButton();
 
   // One button per language in translations.js (hidden if there is only one)
   const sw = $("#lang-switch");
@@ -147,9 +150,42 @@ function renderProfile() {
   }).join("");
 
   renderCV();
+
+  // Top bar links, in the same order as the (visible) sections
+  $("#nav").setAttribute("aria-label", ui("sectionsNav"));
+  $("#nav").innerHTML = sectionOrder()
+    .map((id) => `<a href="#${esc(id)}">${esc(ui(id))}</a>`)
+    .join("");
+}
+
+// ---------- Theme (light / dark) ----------
+// The starting theme is set by a small script in index.html's <head>
+function updateThemeButton() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  const label = ui(dark ? "themeLight" : "themeDark");
+  const btn = $("#theme-toggle");
+  btn.setAttribute("aria-label", label);
+  btn.title = label;
+}
+
+function toggleTheme() {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem("theme", next);
+  updateThemeButton();
+}
+
+// ---------- Hero tiles ----------
+function renderTiles() {
+  $("#tiles").innerHTML = Array.from({ length: 16 }, (_, i) =>
+    `<svg viewBox="0 0 100 100" style="--i:${(i % 4) + Math.floor(i / 4)}"><use href="#azulejo"/></svg>`
+  ).join("");
 }
 
 // ---------- CV sections (data in cv.js) ----------
+const sectionOrder = () =>
+  (typeof SECTIONS !== "undefined" ? SECTIONS : ["projects", "experience", "education", "skills"])
+    .filter((id) => document.getElementById(id) && !document.getElementById(id).hidden);
 
 // "2023-02" → "Feb 2023" / "fev. 2023"
 function fmtMonth(ym) {
@@ -176,7 +212,7 @@ function timelineHTML(items, titleKey, orgKey) {
       <article class="tl-item">
         <div class="tl-date">${esc(dates)}</div>
         <div class="tl-body">
-          <h3>${esc(title)}${org ? ` <span class="tl-org">· ${esc(org)}</span>` : ""}</h3>
+          <h3>${esc(title)}${org ? `<span class="tl-org">${esc(org)}</span>` : ""}</h3>
           ${place ? `<p class="tl-place">${esc(place)}</p>` : ""}
           ${points.length ? `<ul>${points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
           ${it.tags?.length ? `<div class="tags">${it.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
@@ -193,9 +229,9 @@ function renderCV() {
   $("#experience-list").innerHTML = timelineHTML(exp, "role", "org");
   $("#education-list").innerHTML = timelineHTML(edu, "degree", "school");
   $("#skills-list").innerHTML = skills.map((g) => `
-    <div class="skill-group">
-      <h3>${esc(tr(g.title))}</h3>
-      <div class="chips">${(g.items || []).map((s) => `<span class="chip">${esc(tr(s))}</span>`).join("")}</div>
+    <div class="skill-row">
+      <dt>${esc(tr(g.title))}</dt>
+      <dd>${(g.items || []).map((s) => `<span class="chip">${esc(tr(s))}</span>`).join("")}</dd>
     </div>`).join("");
 
   // Put sections in the order of SECTIONS and hide the rest (or empty ones)
@@ -215,21 +251,23 @@ function thumbHTML(p, title) {
   // Placeholder sits behind the image and shows if there is no image or it fails to load
   const placeholder = `<div class="placeholder">${esc(title[0] || "?")}</div>`;
   const img = p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()">` : "";
-  return `<div class="thumb">${placeholder}${img}${p.featured ? `<span class="badge">${ui("featured")}</span>` : ""}</div>`;
+  return `<div class="thumb">${placeholder}${img}</div>`;
 }
 
 function cardHTML(p, i) {
   const d = p.data, title = titleOf(p), desc = descOf(p);
-  const meta = d ? `
-    <div class="meta">
-      ${d.language ? `<span><i class="dot" style="background:${LANG_COLORS[d.language] || "#999"}"></i>${esc(d.language)}</span>` : ""}
-      <span>★ ${d.stars}</span>
-      <span>⑂ ${d.forks}</span>
-    </div>` : "";
+  // Stars / forks only when there are some; "★ 0" says nothing
+  const bits = [
+    d?.language && `<span><i class="dot" style="background:${LANG_COLORS[d.language] || "#999"}"></i>${esc(d.language)}</span>`,
+    d?.stars > 0 && `<span>★ ${d.stars}</span>`,
+    d?.forks > 0 && `<span>⑂ ${d.forks}</span>`,
+  ].filter(Boolean);
+  const meta = bits.length ? `<div class="meta">${bits.join("")}</div>` : "";
   return `
-    <article class="card ${p.featured ? "featured" : ""}" tabindex="0" data-i="${i}">
+    <article class="card ${p.featured ? "featured" : ""}" tabindex="0" role="button" aria-haspopup="dialog" data-i="${i}">
       ${thumbHTML(p, title)}
       <div class="card-body">
+        ${p.featured ? `<span class="badge">${esc(ui("featured"))}</span>` : ""}
         <h3>${esc(title)}</h3>
         ${desc ? `<p>${esc(desc)}</p>` : ""}
         ${meta}
@@ -301,6 +339,7 @@ function setLang(l) {
 let loaded = false;
 
 async function init() {
+  renderTiles();
   renderProfile();
   const grid = $("#grid");
 
@@ -340,6 +379,8 @@ async function init() {
 
   projects.filter((p) => p.error).forEach((p) => console.warn(`Could not load ${p.github}:`, p.error.message));
 }
+
+$("#theme-toggle").addEventListener("click", toggleTheme);
 
 $("#lang-switch").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-lang]");

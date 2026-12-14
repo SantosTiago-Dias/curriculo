@@ -32,14 +32,9 @@
 
 const PROJECTS = [
   {
-    github: "https://github.com/SantosTiago-Dias/rust-crud-api",
-    title: "Rust CRUD API",
-    description: "projects.rust.description",
-    featured: true,
-  },
-  {
     github: "https://github.com/SantosTiago-Dias/Projeto_Final",
     title: "projects.final.title",
+    featured: true,
     description: "projects.final.description",
     tags: ["Vue", "Laravel", "Python", "MySQL", "Docker", "Redis"],
   },

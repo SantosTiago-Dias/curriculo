@@ -54,6 +54,11 @@ const LANGUAGES = {
       untitled:   "Sem título",
       empty:      "Ainda não há projetos — adiciona-os em projects.js.",
       langSwitch: "Idioma",
+      themeLight: "Mudar para modo claro",
+      themeDark:  "Mudar para modo escuro",
+      sectionsNav: "Secções",
+      skip:       "Saltar para o conteúdo",
+      backToTop:  "Voltar ao topo",
     },
 
     profile: {
@@ -170,6 +175,11 @@ const LANGUAGES = {
       untitled:   "Untitled",
       empty:      "No projects yet — add some in projects.js.",
       langSwitch: "Language",
+      themeLight: "Switch to light mode",
+      themeDark:  "Switch to dark mode",
+      sectionsNav: "Sections",
+      skip:       "Skip to content",
+      backToTop:  "Back to top",
     },
 
     profile: {
