@@ -339,6 +339,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; }
   max-width: 760px;
 }
 .tl-item.current .tl-date { font-weight: 700; }
+.tl-item.current .tag { background: var(--surface); }
 
 @media (max-width: 640px) {
   .tl-item { grid-template-columns: 1fr; }

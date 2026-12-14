@@ -20,6 +20,8 @@ const EXPERIENCE = [
     place: "experience.softgold.place",
     start: "2026-11",
     end: "",
+    points: ["experience.softgold.p1", "experience.softgold.p2"],
+    tags: ["Laravel", "PHP", "MySQL", "Vue"],
   },
   {
     role: "experience.internship",

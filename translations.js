@@ -99,6 +99,8 @@ const LANGUAGES = {
       softgold: {
         role:  "Engenheiro de Software (estágio)",
         place: "Alcobaça, Leiria · Presencial",
+        p1: "Desenvolvimento de APIs em Laravel (PHP), com bases de dados MySQL.",
+        p2: "Desenvolvimento de frontend em Vue.",
       },
       summerJobs:   "Trabalho de verão",
       obidosPark:   "Óbidos (Parque Tecnológico)",
@@ -230,6 +232,8 @@ const LANGUAGES = {
       softgold: {
         role:  "Software Engineer (internship)",
         place: "Alcobaça, Leiria · On-site",
+        p1: "Building APIs in Laravel (PHP), backed by MySQL databases.",
+        p2: "Frontend development with Vue.",
       },
       summerJobs:   "Summer jobs",
       obidosPark:   "Óbidos (Technology Park)",
