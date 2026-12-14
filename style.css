@@ -35,6 +35,31 @@ a { color: inherit; }
 
 /* ---------- Hero ---------- */
 .hero { padding: 96px 0 56px; }
+.hero .wrap { position: relative; }
+
+/* Language switch (top-right) */
+.lang-switch {
+  position: absolute;
+  top: -64px;
+  right: 24px;
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 3px;
+}
+.lang-switch button {
+  font: 600 12px var(--mono);
+  letter-spacing: .06em;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.lang-switch button:hover { color: var(--ink); }
+.lang-switch button.active { background: var(--ink); color: var(--bg); }
 .eyebrow {
   font-family: var(--mono);
   font-size: 13px;
@@ -89,13 +114,78 @@ a { color: inherit; }
 }
 .filters button.active, .filters button:hover { color: var(--ink); border-color: var(--ink); }
 
+/* ---------- Sections ---------- */
+.section { padding-bottom: 64px; }
+.section[hidden] { display: none; }
+
 /* ---------- Grid & cards ---------- */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
   gap: 22px;
-  padding-bottom: 64px;
 }
+
+/* ---------- Timeline (experience / education) ---------- */
+.tl-item {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.tl-item:first-child { padding-top: 4px; }
+.tl-item:last-child { border-bottom: 0; }
+.tl-date { font: 13px var(--mono); color: var(--accent); padding-top: 4px; }
+.tl-body h3 { margin: 0; font-size: 19px; }
+.tl-org { font-weight: 400; color: var(--muted); }
+.tl-place { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.tl-body ul { margin: 10px 0 0; padding-left: 18px; max-width: 70ch; }
+.tl-body li { margin: 4px 0; }
+.tl-body li::marker { color: var(--accent); }
+.tl-body .tags { margin-top: 12px; padding-top: 0; }
+@media (max-width: 640px) {
+  .tl-item { grid-template-columns: 1fr; gap: 6px; }
+}
+
+/* ---------- Skills ---------- */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+.skill-group {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.skill-group h3 {
+  margin: 0 0 12px;
+  font: 600 12px var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+/* ---------- Photo ---------- */
+.photo {
+  width: 112px; height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  margin-bottom: 20px;
+  display: block;
+}
+.photo[hidden] { display: none; }
 .card {
   background: var(--surface);
   border: 1px solid var(--line);

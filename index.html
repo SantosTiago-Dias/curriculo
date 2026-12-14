@@ -9,6 +9,9 @@
 <body>
   <header class="hero">
     <div class="wrap">
+      <!-- Buttons are created from translations.js -->
+      <div class="lang-switch" id="lang-switch" role="group"></div>
+      <img class="photo" id="photo" alt="" hidden />
       <p class="eyebrow" id="location"></p>
       <h1 id="name"></h1>
       <p class="role" id="role"></p>
@@ -17,12 +20,30 @@
     </div>
   </header>
 
-  <main class="wrap">
-    <div class="section-head">
-      <h2>Projects</h2>
-      <div class="filters" id="filters"></div>
-    </div>
-    <section class="grid" id="grid"></section>
+  <!-- Sections are put in the order set by SECTIONS in cv.js -->
+  <main class="wrap" id="sections">
+    <section class="section" id="projects">
+      <div class="section-head">
+        <h2 data-i18n="projects">Projects</h2>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-head"><h2 data-i18n="experience">Experience</h2></div>
+      <div class="timeline" id="experience-list"></div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="section-head"><h2 data-i18n="education">Education</h2></div>
+      <div class="timeline" id="education-list"></div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-head"><h2 data-i18n="skills">Skills</h2></div>
+      <div class="skills" id="skills-list"></div>
+    </section>
   </main>
 
   <footer class="wrap footer">
@@ -31,10 +52,12 @@
 
   <!-- Project preview -->
   <dialog id="preview">
-    <button class="close" aria-label="Close" data-close>&times;</button>
+    <button class="close" aria-label="Close" data-i18n-label="close" data-close>&times;</button>
     <div id="preview-body"></div>
   </dialog>
 
+  <script src="translations.js"></script>
+  <script src="cv.js"></script>
   <script src="projects.js"></script>
   <script src="app.js"></script>
 </body>
