@@ -32,11 +32,6 @@ function lookup(code, path) {
   return typeof v === "string" ? v : undefined;
 }
 
-// Text in cv.js / projects.js:
-//  - a path into translations.js  → the text in the current language
-//    (falls back to the default language)
-//  - anything else (e.g. "RestGest") → shown as it is
-//  - { en: "...", pt: "..." } is also accepted
 function tr(v) {
   if (!v) return "";
   if (typeof v === "object") return v[lang] ?? v[DEFAULT_LANG] ?? Object.values(v)[0] ?? "";

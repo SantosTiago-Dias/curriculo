@@ -63,7 +63,7 @@ const LANGUAGES = {
 
     profile: {
       role: "Engenheiro de Software",
-      bio:  "Sou estagiário de Engenharia de Software na SoftGold e estudante do Mestrado em Engenharia Informática na Universidade de Leiria e Oeste, depois de concluir a licenciatura em Engenharia Informática. Trabalho sobretudo em backend, integração de sistemas e bases de dados, e gosto de aprender novas tecnologias e de resolver problemas em equipa.",
+      bio:  "Sou engenheiro de Software na empresa Softgold e tou a tirar o Mestrado em Engenharia Informática na Universidade de Leiria e Oeste.\n Trabalho sobretudo em desenvolvimento backend, integração de sistemas e bases de dados. Gosto de aprender novas tecnologias e de trabalhar em equipa para resolver problemas.",
     },
 
     projects: {

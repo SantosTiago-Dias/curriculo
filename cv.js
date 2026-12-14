@@ -1,21 +1,3 @@
-/* =====================================================================
-   YOUR CV — profile, experience, education and skills.
-   =====================================================================
-
-   🌍 Texts are NOT written here: each one points to a variable in
-      translations.js, e.g.  role: "experience.internship"
-      Names, places and technologies that are the same in every language
-      (like "Link Consulting" or "Laravel") are written directly.
-
-   📅 Dates are written "YEAR-MONTH" (e.g. "2023-02") and are shown in the
-      visitor's language ("Feb 2023" / "fev. 2023").
-      Leave `end` empty ("") for something you are still doing → "Present".
-
-   ➕➖ Add or remove entries by copying or deleting a { ... } block
-      (and add/remove its texts in translations.js).
-   ===================================================================== */
-
-// Order of the sections on the page. Remove one to hide it.
 const SECTIONS = ["projects", "experience", "education", "skills"];
 
 const PROFILE = {
@@ -27,7 +9,6 @@ const PROFILE = {
   links: {
     github: "https://github.com/SantosTiago-Dias",
     linkedin: "https://www.linkedin.com/in/tiago-santos-198207220/",
-    //email: "tiago.m.santos.201323@gmail.com",
     cv: "Tiago_Santos_Curriculo.pdf",
   },
 };
